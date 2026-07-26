@@ -1,0 +1,25 @@
+package com.github.hienlamdev.recruitpro.Controller;
+
+import com.github.hienlamdev.recruitpro.Model.DTO.CandidateCreateDTO;
+import com.github.hienlamdev.recruitpro.Model.Entity.Candidate;
+import com.github.hienlamdev.recruitpro.Service.CandidateService;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/api/v1/candidates")
+public class CandidateController {
+    private final CandidateService candidateService;
+    public CandidateController(CandidateService candidateService) {
+        this.candidateService = candidateService;
+    }
+    @PostMapping
+    public ResponseEntity<Candidate> addCandidate(@Valid @RequestBody CandidateCreateDTO request) {
+        return new ResponseEntity<>(candidateService.CreateNewCandidate(request), HttpStatus.CREATED);
+    }
+}
